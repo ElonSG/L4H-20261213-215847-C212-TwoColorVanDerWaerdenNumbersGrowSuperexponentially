@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer \\(k\\), let \\(W(k)\\) be the least positive integer \\(N\\) such that every coloring of \\(\\{1,\\ldots,N\\}\\) with two available colors contains a monochromatic arithmetic progression of \\(k\\) terms.",
+      "id": "threshold-en",
+      "lean_fragment": "let W : ℕ → ℕ := fun k =>\n  sInf {N : ℕ | 0 < N ∧\n    ∀ c : ℕ → Fin 2, ∃ a d : ℕ,\n      0 < d ∧ a + (k - 1) * d < N ∧\n      ∀ j < k, c (a + j * d) = c a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 \\(k\\)，令 \\(W(k)\\) 为满足以下性质的最小正整数 \\(N\\)。用两种可用颜色给 \\(\\{1,\\ldots,N\\}\\) 染色时，每种染色都含有一个 \\(k\\) 项单色等差数列。",
+      "id": "threshold-zh",
+      "lean_fragment": "let W : ℕ → ℕ := fun k =>\n  sInf {N : ℕ | 0 < N ∧\n    ∀ c : ℕ → Fin 2, ∃ a d : ℕ,\n      0 < d ∧ a + (k - 1) * d < N ∧\n      ∀ j < k, c (a + j * d) = c a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A two-coloring is any map to a two-element color set. The arithmetic progression has positive integer common difference",
+      "id": "progression-en",
+      "lean_fragment": "∀ c : ℕ → Fin 2, ∃ a d : ℕ,\n      0 < d ∧ a + (k - 1) * d < N ∧\n      ∀ j < k, c (a + j * d) = c a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "二色染色是到含两个元素的颜色集合的任意映射。等差数列的公差为正整数",
+      "id": "progression-zh",
+      "lean_fragment": "∀ c : ℕ → Fin 2, ∃ a d : ℕ,\n      0 < d ∧ a + (k - 1) * d < N ∧\n      ∀ j < k, c (a + j * d) = c a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that\n\\[\n\\lim_{k\\to\\infty} W(k)^{1/k}=+\\infty\\;?\n\\]",
+      "id": "limit-en",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (W k : ℝ) ^ (1 / (k : ℝ))) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有\n\\[\n\\lim_{k\\to\\infty} W(k)^{1/k}=+\\infty\\;?\n\\]",
+      "id": "limit-zh",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (W k : ℝ) ^ (1 / (k : ℝ))) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98feafc8134bb3ad06214343729274cb042c90e7",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the original two-color question in English and Chinese and registers a Lean proposition for the full limit. Proving the proposition or its negation gives a definite answer to the original question.",
+      "credit": "Paul Erdős posed the question in print in 1974 and restated it in his 1980 survey. OpenAI gave an affirmative quantitative proof in 2026 and released the corresponding Lean theorem.",
+      "motivation": "The van der Waerden number is the shortest interval that forces a same-color progression of a specified length. Erdős asked whether that threshold eventually exceeds every fixed exponential rate.",
+      "statement": "For each positive integer \\(k\\), let \\(W(k)\\) be the least positive integer \\(N\\) such that every coloring of \\(\\{1,\\ldots,N\\}\\) with two available colors contains a monochromatic arithmetic progression of \\(k\\) terms. Is it true that\n\\[\n\\lim_{k\\to\\infty} W(k)^{1/k}=+\\infty\\;?\n\\]",
+      "title": "Superexponential growth of two-color van der Waerden numbers"
+    },
+    "zh": {
+      "contribution": "本条目用中英文陈述二色原问，并把整个极限登记为一个闭合的 Lean 命题。证明该命题或其否定即可确定原问的答案。",
+      "credit": "Paul Erdős 于 1974 年把这一问题写入印刷原文，1980 年在综述中重述。OpenAI 于 2026 年给出肯定的定量证明，并发布对应的 Lean 定理。",
+      "motivation": "范德瓦尔登数是保证出现指定长度单色等差数列所需的最短区间长度。Erdős 问它是否最终超过任意固定底数的指数增长。",
+      "statement": "对每个正整数 \\(k\\)，令 \\(W(k)\\) 为满足以下性质的最小正整数 \\(N\\)。用两种可用颜色给 \\(\\{1,\\ldots,N\\}\\) 染色时，每种染色都含有一个 \\(k\\) 项单色等差数列。是否有\n\\[\n\\lim_{k\\to\\infty} W(k)^{1/k}=+\\infty\\;?\n\\]",
+      "title": "二色范德瓦尔登数的超指数增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-215847-C212-TwoColorVanDerWaerdenNumbersGrowSuperexponentially",
+  "review_scope": {
+    "boundary_cases": "N=0 排除在最小化之外，k=1 时 W(1)=1，k=2 时 W(2)=3。自然数下标允许 k=0，且任意正整数长度尾部在 atTop 中。",
+    "correspondence": {
+      "conclusion": "对任意实数 B，存在自然数 K，使每个 k≥K 的 W(k) 的 k 次方根至少为 B。这是正向命题，否定给出一个被任意晚的长度反复违背的实数阈值。",
+      "correspondence": "给零基区间的位置加一得到题面的区间。有限染色由区间外填入固定颜色而延拓，有限区间以外的颜色不参与判断。该对应逐个保留每个正长度的最小值与整个极限。",
+      "definitions": "对每个正长度，以每种二色染色都出现该长度单色进程为保证性质，取满足性质的最小正整数区间长度。定理保证候选集合非空，故可用自然数的 sInf。",
+      "hypotheses": "固定任意到二元素集的染色，可只用一种颜色。对每种染色分别寻找首项与正整数公差，全体项必须在区间内且同色。",
+      "reviewer": "site-review-DhyBhUG8np0Xko1vepzGMs5zze2Jcts2hoj9gMdMQVE",
+      "scope": "本条固定 E138 中可单独判真的二色根极限。2026 年外部定理给出对所有颜色数至少为二统一成立的定量下界，其二色专门化给出原问的肯定答案。",
+      "source_statement": "Paul Erdős 的《Problems》第 203 页第 4.33.5 题写道 “Perhaps f(n)¹⁄ⁿ tends to infinity.”。1975 年第 298 页式（4）明确写二色的 f(2,ℓ)，1980 年第 90 页式（2）明确要求证明或否证。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=7 https://old.renyi.hu/~p_erdos/1975-30.pdf#page=4 https://old.renyi.hu/~p_erdos/1980-03.pdf#page=2"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。可核对的外部定义、有限性与肯定定理分别位于固定 Model.lean、UpperBound.lean 和 Main.lean。原题仓验收仍依赖固定目标与同次正式 CI 产物。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Model.lean#L9 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/UpperBound.lean#L277 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L35",
+    "domains": "长度 k、候选 N、首项 a、公差 d、下标 j 都是自然数，正性及区间由不等式表达。颜色属于 Fin 2，幂的底数、指数、输出值与阈值属于实数。",
+    "nonvacuity": "范德瓦尔登定理为每个正长度提供一个有限保证区间。二色类型非空，任意有限染色可延拓。自然数的所有充分大长度是非空尾部。",
+    "preparer": "site-publication-98feafc8134bb3ad06214343729274cb042c90e7",
+    "reviewer": "site-review-DhyBhUG8np0Xko1vepzGMs5zze2Jcts2hoj9gMdMQVE",
+    "source_sha256": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff",
+    "target_digest": "3ecb81089c6c959626ff0907604a60bd67e7d056ce327d8b4dbe9642293134bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems, Mathematica Balkanica 4 (1974), p. 203, Problem 4.33.5, the sentence beginning “Perhaps”. A Survey of Problems in Combinatorial Number Theory, Annals of Discrete Mathematics 6 (1980), §1, p. 90, equation (2).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the two-color question. OpenAI’s 23 September 2026 preprint gives an affirmative quantitative solution in Theorem 1.1. The corresponding Lean library proves the full limit and a uniform lower bound for every color count of at least two.",
+    "revision": "98feafc8134bb3ad06214343729274cb042c90e7",
+    "sha256": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff"
+  },
+  "source_digest": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff",
+  "sources": {
+    "README.md": {
+      "sha256": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet W : ℕ → ℕ := fun k =>\n  sInf {N : ℕ | 0 < N ∧\n    ∀ c : ℕ → Fin 2, ∃ a d : ℕ,\n      0 < d ∧ a + (k - 1) * d < N ∧\n      ∀ j < k, c (a + j * d) = c a}\nFilter.Tendsto (fun k : ℕ => (W k : ℝ) ^ (1 / (k : ℝ))) Filter.atTop Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "3ecb81089c6c959626ff0907604a60bd67e7d056ce327d8b4dbe9642293134bf"
+  },
+  "target_id": "proposition"
+}

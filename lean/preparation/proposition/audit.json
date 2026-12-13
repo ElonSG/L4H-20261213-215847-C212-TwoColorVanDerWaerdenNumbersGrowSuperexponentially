@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N 等于零被排除。k 等于一时可以取 a 等于零、d 等于一，在 N 等于一时得到单点等差数列，故 W(1) 等于一。",
+      "clause": "threshold-en",
+      "conclusion": "对每个正长度 k，两种区间写法给出完全相同的保证集合，因此取到同一个最小保证长度。这是根极限中使用的 W。",
+      "definitions": "冻结稿的 least positive integer 对应 sInf 作用于满足 0 < N 的自然数集合。给零基区间每个位置加一，得到英文的从 1 到 N 的区间，两个区间的项数均为 N。",
+      "dependencies": "目标只导入 Mathlib。集合最小值用自然数的 sInf，非空性的可定位证明见固定外部库的 finite_ramsey。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/UpperBound.lean#L277",
+      "hypotheses": "颜色集合固定为二元素集，染色可只使用一种颜色。整数 N 必须为正，公差必须为正，最后一项必须落在区间内。",
+      "nonvacuity": "范德瓦尔登定理保证二色、每个正长度的候选 N 集合非空。自然数的良序使其最小元属于该集合，实际满足所有染色的保证性质。",
+      "quantifiers": "固定正整数长度 k 后比较所有正整数 N。对给定 N 的每种染色 c，才选择可依赖于 c 的首项 a 和公差 d，最后检查该数列的每个项下标 j。",
+      "scope_and_credit": "这里的二色阈值对应 Erdős 的 f(n;n)=f(n)。1980 年第 90 页用从 1 到 f(n) 的明确定义印证 1974 年原问采用通常阈值的读法。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=7 https://old.renyi.hu/~p_erdos/1980-03.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正长度 k 的进程至少需要 k 个位置。长度二而 N 等于二时，两点异色即可阻止进程。N 等于三时，抽屉原理给出两个同色位置，所以 W(2) 等于三。",
+      "clause": "threshold-zh",
+      "conclusion": "最小化的变量是区间长度 N。若有一个候选 N，则任何更大的 N 也合格，因为任一更长染色可限制到原区间。这同时解释索引的阈值叙述。",
+      "definitions": "中文「满足以下性质的最小正整数」逐项对应候选正性、每种染色含进程和自然数最小元。平移一个位置把零基进程转成中文区间的进程。",
+      "dependencies": "有限染色改写为 ℕ 上的全函数依赖区间外可任选一种颜色。外部 Basic.lean 的 isRamsey_iff_finite 给出同一限制与延拓。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Basic.lean#L126",
+      "hypotheses": "区间端点包含 N，颜色数固定为二，进程恰有 k 个不同项。对 k≥1，Lean 的正公差与严格末项上界共同实现这三个要求。",
+      "nonvacuity": "定理保证每个正整数 k 至少有一个合格长度。固定 N 时总存在染色，例如把每个位置映到同一种颜色，所以全称条件有实例。",
+      "quantifiers": "中文的「对每个」引入正长度 k，「每种」遍历当前 N 上的所有染色，「一个」允许每种染色各自选取首项与公差。",
+      "scope_and_credit": "1975 年式（4）明确写 f(2,ℓ)，与中文的两种可用颜色和任意正整数进程长度相合。后文关于部分项同色的命题是另一个子问。https://old.renyi.hu/~p_erdos/1975-30.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j 等于零时等式自反。j 等于 k−1 时用末项界。k 等于一时末项就是首项，任何正 d 都给出同一单点，允许取 d 等于一。",
+      "clause": "progression-en",
+      "conclusion": "等式把每一项的颜色与首项相比较，等价于全体 k 项同色。把 a 改成 a+1 即给出英文一基区间中的见证，公差与项数保持相同。",
+      "definitions": "Fin 2 有两个元素。固定 N 后，全函数 c 只在小于 N 的位置取值。有限染色可用固定颜色延拓，任一全函数也可限制，两个量化范围诱导同一性质。",
+      "dependencies": "目标构造使用自然数运算和有限颜色类型。固定的 apTerm_lt 由末项界推出每项都小于 N。同文件的 hasMonoAP_iff_finite_restriction 则以各项索引都在界内为依据，给出有限染色的等价表述。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Basic.lean#L9",
+      "hypotheses": "0<d 排除重复位置。k≥1 时，j<k 蕴含 j≤k−1，因此用最大进程项小于 N 的条件保证每一项落在零基区间。",
+      "nonvacuity": "Fin 2 非空，常值和非满射着色均受全称量化覆盖。正公差使 k≥2 时无需借助同一位置重复计数来满足颜色等式。",
+      "quantifiers": "对每个总染色 c，存在自然数 a 与 d。对所有自然数 j 施加 j<k 的约束，并要求对应位置与首项同色。",
+      "scope_and_credit": "OpenAI 预印本第 1 节也用正整数公差，并明确允许少于给定数量的颜色。该定义与此处英文句子和 Erdős 的二色设置相容。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 a 等于零对应原文首项为一。取末项等于 N−1 对应原文末项恰为 N。两端均可选，Lean 的小于 N 无端点遗漏。",
+      "clause": "progression-zh",
+      "conclusion": "k 个下标零到 k−1 对应严格递增的 k 个位置。每个位置取色 c(a)，所以它们组成中文所要求的一条单色等差数列。",
+      "definitions": "两元素颜色集合可任取与 Fin 2 的双射。复合颜色双射保留且反映颜色相等，因此具体颜色标签和是否两色都出现与结论无关。",
+      "dependencies": "外部 Model.lean 的 MonoAP、HasMonoAP 和 IsRamsey 依次展开后重现颜色等式、正公差、末项界和全染色量词。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Model.lean#L9",
+      "hypotheses": "a 和 d 都是自然数，d 严格为正。中文的正整数区间通过加一平移得到，最大项条件保证平移后的末项不超过 N。",
+      "nonvacuity": "同一着色可有多条满足条件的进程，原问只需存在见证。N 等于一且 k 等于一时，任何 c 都可用 a 等于零与 d 等于一给出见证。",
+      "quantifiers": "中文「任意映射」对应对 c 的全称量化。首项与公差在知道染色之后选取，逐项同色条件对同一个 a、d 和 c 核对全部 j<k。",
+      "scope_and_credit": "原问用二色整数区间。外部证明的循环群染色用于构造下界，最后经定理 1.1 的转移回到相同的普通整数区间。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的自然数包含零，但 k≥1 属于 atTop，因此忽略 k 等于零时总定义下的取值。任何有限个 k 的取值都不影响这个极限。",
+      "clause": "limit-en",
+      "conclusion": "证明闭命题 P 给出肯定回答。证明 ¬P 给出某实数阈值 B，使任意 K 之后都有 k≥K 的根值低于 B，直接否证所问的全极限。",
+      "definitions": "Lean 先把 W(k) 和 k 转成实数，再取实指数 1/k 的幂。输入端 atTop 在自然数上取尾部，输出端 atTop 在实数上要求最终超过每个实数阈值。",
+      "dependencies": "固定外部声明 kthRoot_tendsto 使用实数幂与同一组过滤器并证明正向 P。取 r=2 后 2≤r 由等号成立，W 按 Model.lean 各定义展开。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L35",
+      "hypotheses": "原问固定二色且指数是实数倒数。k≥1 时 W(k)≥1 且 k>0，第 k 次方根和实数幂同义，无需增加增长、素数或颜色数变化的前提。",
+      "nonvacuity": "自然数的 atTop 含任意晚的长度。以 B 等于十为例，命题要求从某个长度开始的每个根值都至少为十，实际约束整段尾部。",
+      "quantifiers": "趋于正无穷是对每个实数阈值 B，存在自然数 K，使每个 k≥K 的根值都至少为 B。K 可依赖于 B，长度遍历所有充分大的整数。",
+      "scope_and_credit": "Erdős 在 1980 年式（2）明确要求证明或否证。OpenAI 定理 1.1 对二色给出 k 的 k/100000 次幂的严格下界，取 k 次方根后得到趋于无穷的 k 的 1/100000 次幂。https://old.renyi.hu/~p_erdos/1980-03.pdf#page=2 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 K 至少为一，可同时满足实数倒数的正长度解释。过滤器使用非严格的阈值比较，选取更大的实数阈值即可得到等价的严格超越。",
+      "clause": "limit-zh",
+      "conclusion": "对每个固定的实数底数 A>1，取更大根阈值可得所有充分大 k 有 W(k)>A^k。反过来，对每个这样的底数有最终严格超越便蕴含原极限。",
+      "definitions": "中文展示中的 W(k) 指最小二色保证长度，指数括号中的 1/k 修饰整个 W(k)。两个 atTop 表示长度趋于无穷且实值发散到正无穷。",
+      "dependencies": "本地源码核对了目标中的实数强制转换和两个 atTop。外部定理调用了已有循环染色见证和转移引理，题仓内核验收须使用固定目标的正式回执。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/UniformTransfer.lean#L35",
+      "hypotheses": "对有意义的正指数只需长度为正。二色作为 W 的定义固定，中文的趋于无穷没有要求取颜色数的极限，也没有附加统一的起点。",
+      "nonvacuity": "阈值可任意大。序列 k 乘以 2 的 k 次幂，其除以 2 的 k 次幂的比值趋于无穷，而其 k 次方根趋向二。它区分了原文式（1）和式（2）的强度。",
+      "quantifiers": "中文「极限沿正整数 k」要求每个阈值最终对所有正长度成立。仅在无限子序列上超过阈值，或每次找到一个很大的长度，均不足以满足全称尾部条件。",
+      "scope_and_credit": "1974 年第 4.33.5 题问的是整个根极限。1980 年式（1）的二底数归一化是独立问题，式（2）蕴含式（1），因为取底数三可使比值最终至少为 (3/2)^k。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=7 https://old.renyi.hu/~p_erdos/1980-03.pdf#page=2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c3184b3b755ed74954a145d8841cf1526b73f7ce12565dbccb9c818daf1878b",
+  "repository": "lean4human/L4H-20261213-215847-C212-TwoColorVanDerWaerdenNumbersGrowSuperexponentially",
+  "reviewer_operation": "site-review-DhyBhUG8np0Xko1vepzGMs5zze2Jcts2hoj9gMdMQVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1974 年第 4.33.5 题先把 f(n;n)=f(n) 指认为通常的二色范德瓦尔登函数，随后独立问其 n 次方根是否趋于无穷。同段在区间上界也印了 n，最小阈值的读法由 1975 年式（4）及 1980 年用 1≤t≤f(n) 的重述明确。1974 是已核实的精确原文年份，登记为 sourceYear。本站冻结的是其中可独立判定的完整根极限。原问的两种答案分别对应 P 与 ¬P，无需选取额外判据或算出每个 W(k)。OpenAI 的 2026 年定理 1.1 在二色情形覆盖所有足够大的 k，固定 Lean 声明在 r=2 时重现同一正向命题。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=7 https://old.renyi.hu/~p_erdos/1975-30.pdf#page=4 https://old.renyi.hu/~p_erdos/1980-03.pdf#page=2 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L35",
+  "source_digest": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff",
+  "target_id": "proposition"
+}
