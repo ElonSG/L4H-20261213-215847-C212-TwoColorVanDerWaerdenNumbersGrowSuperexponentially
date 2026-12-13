@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3ecb81089c6c959626ff0907604a60bd67e7d056ce327d8b4dbe9642293134bf",
-      "source": {
-        "revision": "98feafc8134bb3ad06214343729274cb042c90e7",
-        "path": "README.md",
-        "sha256": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Problems, Mathematica Balkanica 4 (1974), p. 203, Problem 4.33.5, the sentence beginning “Perhaps”. A Survey of Problems in Combinatorial Number Theory, Annals of Discrete Mathematics 6 (1980), §1, p. 90, equation (2).",
-        "prior_credit": "Paul Erdős posed the two-color question. OpenAI’s 23 September 2026 preprint gives an affirmative quantitative solution in Theorem 1.1. The corresponding Lean library proves the full limit and a uniform lower bound for every color count of at least two."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer \\(k\\), let \\(W(k)\\) be the least positive integer \\(N\\) such that every coloring of \\(\\{1,\\ldots,N\\}\\) with two available colors contains a monochromatic arithmetic progression of \\(k\\) terms. Is it true that\n\\[\n\\lim_{k\\to\\infty} W(k)^{1/k}=+\\infty\\;?\n\\]",
@@ -35,7 +23,43 @@
           "title": "二色范德瓦尔登数的超指数增长",
           "value": "固定任意二色染色都出现指定长度单色等差数列所需的最小区间。命题刻画的是对每个固定指数底数，超过某一长度后所有更长的等差数列所对应的阈值都超过该指数函数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N=0 排除在最小化之外，k=1 时 W(1)=1，k=2 时 W(2)=3。自然数下标允许 k=0，且任意正整数长度尾部在 atTop 中。",
+        "correspondence": {
+          "conclusion": "对任意实数 B，存在自然数 K，使每个 k≥K 的 W(k) 的 k 次方根至少为 B。这是正向命题，否定给出一个被任意晚的长度反复违背的实数阈值。",
+          "correspondence": "给零基区间的位置加一得到题面的区间。有限染色由区间外填入固定颜色而延拓，有限区间以外的颜色不参与判断。该对应逐个保留每个正长度的最小值与整个极限。",
+          "definitions": "对每个正长度，以每种二色染色都出现该长度单色进程为保证性质，取满足性质的最小正整数区间长度。定理保证候选集合非空，故可用自然数的 sInf。",
+          "hypotheses": "固定任意到二元素集的染色，可只用一种颜色。对每种染色分别寻找首项与正整数公差，全体项必须在区间内且同色。",
+          "reviewer": "site-review-DhyBhUG8np0Xko1vepzGMs5zze2Jcts2hoj9gMdMQVE",
+          "scope": "本条固定 E138 中可单独判真的二色根极限。2026 年外部定理给出对所有颜色数至少为二统一成立的定量下界，其二色专门化给出原问的肯定答案。",
+          "source_statement": "Paul Erdős 的《Problems》第 203 页第 4.33.5 题写道 “Perhaps f(n)¹⁄ⁿ tends to infinity.”。1975 年第 298 页式（4）明确写二色的 f(2,ℓ)，1980 年第 90 页式（2）明确要求证明或否证。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=7 https://old.renyi.hu/~p_erdos/1975-30.pdf#page=4 https://old.renyi.hu/~p_erdos/1980-03.pdf#page=2"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。可核对的外部定义、有限性与肯定定理分别位于固定 Model.lean、UpperBound.lean 和 Main.lean。原题仓验收仍依赖固定目标与同次正式 CI 产物。https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Model.lean#L9 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/UpperBound.lean#L277 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L35",
+        "domains": "长度 k、候选 N、首项 a、公差 d、下标 j 都是自然数，正性及区间由不等式表达。颜色属于 Fin 2，幂的底数、指数、输出值与阈值属于实数。",
+        "evidence": {
+          "audit_sha256": "c50a40941a12a2cd8e6b861b47a161d66069090e5338c5efe0fe9026bbac4836",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c3184b3b755ed74954a145d8841cf1526b73f7ce12565dbccb9c818daf1878b"
+        },
+        "nonvacuity": "范德瓦尔登定理为每个正长度提供一个有限保证区间。二色类型非空，任意有限染色可延拓。自然数的所有充分大长度是非空尾部。",
+        "preparer": "site-publication-98feafc8134bb3ad06214343729274cb042c90e7",
+        "reviewer": "site-review-DhyBhUG8np0Xko1vepzGMs5zze2Jcts2hoj9gMdMQVE",
+        "source_sha256": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff",
+        "target_digest": "3ecb81089c6c959626ff0907604a60bd67e7d056ce327d8b4dbe9642293134bf"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems, Mathematica Balkanica 4 (1974), p. 203, Problem 4.33.5, the sentence beginning “Perhaps”. A Survey of Problems in Combinatorial Number Theory, Annals of Discrete Mathematics 6 (1980), §1, p. 90, equation (2).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the two-color question. OpenAI’s 23 September 2026 preprint gives an affirmative quantitative solution in Theorem 1.1. The corresponding Lean library proves the full limit and a uniform lower bound for every color count of at least two.",
+        "revision": "98feafc8134bb3ad06214343729274cb042c90e7",
+        "sha256": "ac28e6844d2d028d91cc9dfb9381181aa829c30d3ed93ec927a4a3e0348e1fff"
+      },
+      "state": "ready",
+      "target_digest": "3ecb81089c6c959626ff0907604a60bd67e7d056ce327d8b4dbe9642293134bf"
     }
   }
 }
