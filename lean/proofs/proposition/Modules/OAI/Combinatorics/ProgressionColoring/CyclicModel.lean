@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import OAI.Combinatorics.ProgressionColoring.CyclicBasic
 

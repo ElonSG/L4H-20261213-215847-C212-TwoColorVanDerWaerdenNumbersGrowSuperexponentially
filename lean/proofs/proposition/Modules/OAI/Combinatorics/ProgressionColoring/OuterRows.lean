@@ -3,7 +3,7 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Logic.Equiv.Sum
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 import OAI.Combinatorics.ProgressionColoring.OuterRowsMod
 
 namespace OAI

@@ -2,7 +2,7 @@ import OAI.Combinatorics.ProgressionColoring.FiniteProbability
 import OAI.Combinatorics.ProgressionColoring.CyclicBasic
 import Mathlib.Data.Bool.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

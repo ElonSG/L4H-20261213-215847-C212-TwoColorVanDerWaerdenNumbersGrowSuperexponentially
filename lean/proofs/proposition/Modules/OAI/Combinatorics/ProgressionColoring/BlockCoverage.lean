@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 
 namespace OAI
 

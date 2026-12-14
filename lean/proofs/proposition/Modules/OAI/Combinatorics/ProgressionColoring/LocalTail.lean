@@ -3,7 +3,7 @@ import OAI.Combinatorics.ProgressionColoring.GenericAsymptotics
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 
 namespace OAI
 

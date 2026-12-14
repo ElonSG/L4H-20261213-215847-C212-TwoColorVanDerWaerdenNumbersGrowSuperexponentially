@@ -1,6 +1,6 @@
 import OAI.Combinatorics.ProgressionColoring.Parameters
 import Mathlib.Tactic.FieldSimp
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 
 namespace OAI
 

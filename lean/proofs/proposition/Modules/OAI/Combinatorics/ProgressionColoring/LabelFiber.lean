@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 
 namespace OAI
 

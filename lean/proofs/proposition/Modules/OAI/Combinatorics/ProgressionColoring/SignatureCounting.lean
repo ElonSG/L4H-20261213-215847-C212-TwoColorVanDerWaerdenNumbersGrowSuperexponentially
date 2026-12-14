@@ -5,7 +5,7 @@ import OAI.Combinatorics.ProgressionColoring.NormBands
 import OAI.Combinatorics.ProgressionColoring.CyclicModel
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Algebra.Order.Floor.Defs
-import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Order
 
 namespace OAI
 
